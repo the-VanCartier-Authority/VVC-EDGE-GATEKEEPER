@@ -5,7 +5,23 @@
 **Estado integrado:** `main`  
 **Commit funcional de código:** `318a6df` (`chore: remove unused compose viewmodel dependency`)
 
-**HEAD actual de `main`:** `8ff147b` (`docs: align recovery artifact hashes`)
+**HEAD actual de `main`:** `bd04500` (`fix(ci): stabilize Android GitHub Actions builds (#4)`) — actualizado el 2026-12-08; véase el adenda al final.
+
+## Adenda 2026-12-08 (auditoría y Etapa 01 del plan de reparación)
+
+El HEAD que citaba este informe (`8ff147b`) quedó obsoleto tras los commits de workflows de
+septiembre de 2026 y la fusión de la PR #4. Estado verificado el 2026-12-08 vía API pública:
+
+- **HEAD de `main`:** `bd04500` (squash merge de la PR #4 `fix/github-actions-build`, contenido
+  byte a byte idéntico a la rama fusionada). Restaura la CI: workflows válidos, sin pasos de
+  auto-commit/push con `contents: write`, `gradle/actions/wrapper-validation@v4` activo y
+  `gradle-wrapper.jar` con SHA-256 `d3b261c2820e9e3d8d639ed084900f11f4a86050a8f83342ade7b6bc9b0d2bdd`
+  (idéntico al oficial de Gradle 8.5).
+- **Runs sobre `bd04500`:** "Android CI" (48147520208) y "Kotlin audit" (48147520342),
+  ambos `success` (evento push).
+- La auditoría de diagnóstico, el plan de reparación de 7 etapas y las evidencias se
+  conservan fuera del repositorio (archivos entregados al propietario). El resto de este informe (build del 2026-08-21) conserva vigencia
+  histórica como registro de la recuperación funcional del núcleo.
 
 ## Estado final
 
