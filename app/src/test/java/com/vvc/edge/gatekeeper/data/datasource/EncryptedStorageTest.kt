@@ -1,6 +1,5 @@
 package com.vvc.edge.gatekeeper.data.datasource
 
-import android.content.Context
 import android.content.SharedPreferences
 import com.vvc.edge.gatekeeper.domain.model.FaceVector
 import kotlinx.coroutines.test.runTest
@@ -17,10 +16,8 @@ import org.junit.Test
  */
 class EncryptedStorageTest {
 
-    private val unusedContext: Context = null as Context
-
     private fun storageWith(fake: SharedPreferences, keystoreFails: Boolean = false): EncryptedStorage =
-        EncryptedStorage(context = unusedContext) {
+        EncryptedStorage {
             if (keystoreFails) error("simulated keystore failure")
             fake
         }

@@ -20,10 +20,17 @@ import kotlinx.coroutines.withContext
  *    queda marcada como no disponible y no se reintenta automáticamente: [saveFaceVector]
  *    lanza [IllegalStateException] y [getFaceVector] devuelve null (nunca se otorga acceso).
  *  - No se borra ningún dato persistido salvo orden explícita del propietario.
+ *
+ * La factoría de preferencias es inyectable (p. ej. en tests); por defecto crea
+ * EncryptedSharedPreferences con el Context dado.
  */
 class EncryptedStorage(
-    private val context: Context,
-    private val preferencesFactory: (Context) -> SharedPreferences = Companion::createEncryptedPreferences
+    private val context: Context? = null,
+    private val preferencesFactory: () -> SharedPreferences = {
+        createEncryptedPreferences(
+            requireNotNull(context) { "EncryptedStorage requires a Context when using the default encrypted preferences factory" }
+        )
+    }
 ) {
 
     @Volatile
@@ -42,7 +49,7 @@ class EncryptedStorage(
         when {
             preferences != null -> true
             unavailable -> false
-            else -> runCatching { preferencesFactory(context) }
+            else -> runCatching { preferencesFactory() }
                 .onSuccess { preferences = it }
                 .onFailure { unavailable = true }
                 .isSuccess
