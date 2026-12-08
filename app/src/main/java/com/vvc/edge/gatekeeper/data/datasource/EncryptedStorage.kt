@@ -69,7 +69,7 @@ class EncryptedStorage(
         val validatedVector = requireNotNull(FaceVector.from(vector)) {
             "Only finite face vectors with ${FaceVector.DIMENSION} values can be stored"
         }
-        val prefs = requireNotNull(preferences) {
+        val prefs = checkNotNull(preferences) {
             "Encrypted storage is not available; initialize() must succeed before saving"
         }
         val vectorString = validatedVector.data.joinToString(",")
