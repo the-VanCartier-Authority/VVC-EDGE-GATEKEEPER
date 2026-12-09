@@ -22,6 +22,7 @@ septiembre de 2026 y la fusión de la PR #4. Estado verificado el 2026-12-08 ví
 - La auditoría de diagnóstico, el plan de reparación de 7 etapas y las evidencias se
   conservan fuera del repositorio (archivos entregados al propietario). El resto de este informe (build del 2026-08-21) conserva vigencia
   histórica como registro de la recuperación funcional del núcleo.
+- **2026-12-08 (cambio posterior):** el workflow `audit_kotlin.yml` (auditoría Gemini) se eliminó a petición del propietario: la auditoría no se ejecutaba (informe "omitida") y su reporte se publicaba como comentario en cada PR, generando correos. El criterio 2 de la Etapa 01 (workflow de auditoría válido y en ejecución) queda sin efecto desde esta fecha; Android CI sigue siendo la validación vigente.
 
 ## Estado final
 
